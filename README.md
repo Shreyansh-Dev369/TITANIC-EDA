@@ -56,7 +56,7 @@ The project is strictly **exploratory**. It does not fit predictive classifiers 
 ## Repository Structure
 
 ```text
-interncircle-titanic-eda/
+TITANIC-EDA/
 ├── .github/
 │   └── workflows/
 │       ├── deploy.yml                        # Deploy reports/site/ to GitHub Pages
@@ -192,8 +192,9 @@ All eleven figures (`01_overall_survival.png` through `11_correlation_heatmap.pn
 
 The static editorial website is built into [`reports/site/`](reports/site/index.html) using relative asset paths so it deploys cleanly under a GitHub Pages repository subpath via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
+- **GitHub repository:** <https://github.com/Shreyansh-Dev369/TITANIC-EDA>
 - **Local preview:** `python -m http.server 8000 --directory reports/site`
-- **Live GitHub Pages URL:** *Not yet published.* Push this repository to GitHub as `interncircle-titanic-eda`, enable **Settings → Pages → Source: GitHub Actions**, and run the deployment workflow before recording the live public URL here.
+- **GitHub Pages deployment:** Configured via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** to publish `reports/site/` (expected project URL: `https://shreyansh-dev369.github.io/TITANIC-EDA/` — verify after the workflow completes).
 
 ## Methodology
 
