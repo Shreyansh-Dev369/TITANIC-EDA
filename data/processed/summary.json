@@ -1,0 +1,1476 @@
+{
+  "dataset": {
+    "source_page": "https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv",
+    "raw_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv",
+    "retrieved_date": "2026-12-31",
+    "integrity": {
+      "path": "data/raw/titanic.csv",
+      "size_bytes": 57018,
+      "sha256": "81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2",
+      "expected_sha256": "81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2",
+      "matches_expected": true
+    }
+  },
+  "quality": {
+    "row_count": 891,
+    "column_count": 15,
+    "numeric_columns": [
+      "survived",
+      "pclass",
+      "age",
+      "sibsp",
+      "parch",
+      "fare"
+    ],
+    "boolean_columns": [
+      "adult_male",
+      "alone"
+    ],
+    "categorical_columns": [
+      "sex",
+      "embarked",
+      "class",
+      "who",
+      "deck",
+      "embark_town",
+      "alive"
+    ],
+    "missing_values": [
+      {
+        "column": "deck",
+        "dtype": "str",
+        "missing_count": 688,
+        "missing_pct": 77.22,
+        "present_count": 203
+      },
+      {
+        "column": "age",
+        "dtype": "float64",
+        "missing_count": 177,
+        "missing_pct": 19.87,
+        "present_count": 714
+      },
+      {
+        "column": "embark_town",
+        "dtype": "str",
+        "missing_count": 2,
+        "missing_pct": 0.22,
+        "present_count": 889
+      },
+      {
+        "column": "embarked",
+        "dtype": "str",
+        "missing_count": 2,
+        "missing_pct": 0.22,
+        "present_count": 889
+      },
+      {
+        "column": "adult_male",
+        "dtype": "bool",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "alive",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "alone",
+        "dtype": "bool",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "class",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "fare",
+        "dtype": "float64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "parch",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "pclass",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "sex",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "sibsp",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "survived",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      },
+      {
+        "column": "who",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "present_count": 891
+      }
+    ],
+    "columns_with_missing": 4,
+    "duplicates": {
+      "total_rows": 891,
+      "duplicate_extra_rows": 107,
+      "duplicate_extra_pct": 12.01,
+      "rows_in_duplicate_groups": 160,
+      "distinct_duplicate_profiles": 53,
+      "duplicate_profiles_sample": [
+        {
+          "pclass": 3,
+          "sex": "male",
+          "age": "<NA>",
+          "fare": 7.8958,
+          "embarked": "S",
+          "deck": "<NA>",
+          "survived": 0,
+          "occurrences": 13
+        },
+        {
+          "pclass": 3,
+          "sex": "male",
+          "age": "<NA>",
+          "fare": 8.05,
+          "embarked": "S",
+          "deck": "<NA>",
+          "survived": 0,
+          "occurrences": 12
+        },
+        {
+          "pclass": 3,
+          "sex": "male",
+          "age": "<NA>",
+          "fare": 7.75,
+          "embarked": "Q",
+          "deck": "<NA>",
+          "survived": 0,
+          "occurrences": 8
+        },
+        {
+          "pclass": 3,
+          "sex": "female",
+          "age": "<NA>",
+          "fare": 7.75,
+          "embarked": "Q",
+          "deck": "<NA>",
+          "survived": 1,
+          "occurrences": 7
+        },
+        {
+          "pclass": 2,
+          "sex": "male",
+          "age": "<NA>",
+          "fare": 0.0,
+          "embarked": "S",
+          "deck": "<NA>",
+          "survived": 0,
+          "occurrences": 6
+        }
+      ]
+    },
+    "iqr_outliers": [
+      {
+        "column": "age",
+        "n": 714,
+        "min": 0.42,
+        "q1": 20.125,
+        "median": 28.0,
+        "q3": 38.0,
+        "max": 80.0,
+        "iqr": 17.875,
+        "lower_fence": -6.6875,
+        "upper_fence": 64.8125,
+        "outliers_below": 0,
+        "outliers_above": 11,
+        "outliers_total": 11,
+        "outliers_pct": 1.54
+      },
+      {
+        "column": "fare",
+        "n": 891,
+        "min": 0.0,
+        "q1": 7.9104,
+        "median": 14.4542,
+        "q3": 31.0,
+        "max": 512.3292,
+        "iqr": 23.0896,
+        "lower_fence": -26.724,
+        "upper_fence": 65.6344,
+        "outliers_below": 0,
+        "outliers_above": 116,
+        "outliers_total": 116,
+        "outliers_pct": 13.02
+      },
+      {
+        "column": "sibsp",
+        "n": 891,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 1.0,
+        "max": 8.0,
+        "iqr": 1.0,
+        "lower_fence": -1.5,
+        "upper_fence": 2.5,
+        "outliers_below": 0,
+        "outliers_above": 46,
+        "outliers_total": 46,
+        "outliers_pct": 5.16
+      },
+      {
+        "column": "parch",
+        "n": 891,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "max": 6.0,
+        "iqr": 0.0,
+        "lower_fence": 0.0,
+        "upper_fence": 0.0,
+        "outliers_below": 0,
+        "outliers_above": 213,
+        "outliers_total": 213,
+        "outliers_pct": 23.91
+      }
+    ],
+    "categorical_distributions": {
+      "sex": [
+        {
+          "value": "male",
+          "count": 577,
+          "pct": 64.76
+        },
+        {
+          "value": "female",
+          "count": 314,
+          "pct": 35.24
+        }
+      ],
+      "pclass": [
+        {
+          "value": "3",
+          "count": 491,
+          "pct": 55.11
+        },
+        {
+          "value": "1",
+          "count": 216,
+          "pct": 24.24
+        },
+        {
+          "value": "2",
+          "count": 184,
+          "pct": 20.65
+        }
+      ],
+      "embarked": [
+        {
+          "value": "S",
+          "count": 644,
+          "pct": 72.28
+        },
+        {
+          "value": "C",
+          "count": 168,
+          "pct": 18.86
+        },
+        {
+          "value": "Q",
+          "count": 77,
+          "pct": 8.64
+        },
+        {
+          "value": "Missing",
+          "count": 2,
+          "pct": 0.22
+        }
+      ],
+      "deck": [
+        {
+          "value": "Missing",
+          "count": 688,
+          "pct": 77.22
+        },
+        {
+          "value": "C",
+          "count": 59,
+          "pct": 6.62
+        },
+        {
+          "value": "B",
+          "count": 47,
+          "pct": 5.27
+        },
+        {
+          "value": "D",
+          "count": 33,
+          "pct": 3.7
+        },
+        {
+          "value": "E",
+          "count": 32,
+          "pct": 3.59
+        },
+        {
+          "value": "A",
+          "count": 15,
+          "pct": 1.68
+        },
+        {
+          "value": "F",
+          "count": 13,
+          "pct": 1.46
+        },
+        {
+          "value": "G",
+          "count": 4,
+          "pct": 0.45
+        }
+      ],
+      "who": [
+        {
+          "value": "man",
+          "count": 537,
+          "pct": 60.27
+        },
+        {
+          "value": "woman",
+          "count": 271,
+          "pct": 30.42
+        },
+        {
+          "value": "child",
+          "count": 83,
+          "pct": 9.32
+        }
+      ],
+      "alone": [
+        {
+          "value": "True",
+          "count": 537,
+          "pct": 60.27
+        },
+        {
+          "value": "False",
+          "count": 354,
+          "pct": 39.73
+        }
+      ]
+    },
+    "redundant_columns": [
+      {
+        "column": "class",
+        "mismatches": 0,
+        "note": "Text mirror of ordinal integer `pclass` (1=First, 2=Second, 3=Third)."
+      },
+      {
+        "column": "alive",
+        "mismatches": 0,
+        "note": "Text mirror of binary target `survived` (0=no, 1=yes)."
+      },
+      {
+        "column": "embark_town",
+        "mismatches": 0,
+        "note": "Full port name mirroring `embarked` (C=Cherbourg, Q=Queenstown, S=Southampton)."
+      },
+      {
+        "column": "alone",
+        "mismatches": 0,
+        "note": "Deterministic flag equal to `(sibsp + parch) == 0`."
+      },
+      {
+        "column": "who",
+        "mismatches": 0,
+        "note": "Deterministic grouping derived from `sex` and `age` (< 16 classified as child)."
+      },
+      {
+        "column": "adult_male",
+        "mismatches": 0,
+        "note": "Deterministic flag derived from `sex == 'male'` and `age >= 16`."
+      }
+    ]
+  },
+  "analysis": {
+    "overall": {
+      "total": 891,
+      "survived": 342,
+      "died": 549,
+      "survival_pct": 38.38,
+      "non_survival_pct": 61.62,
+      "ci_low_pct": 35.25,
+      "ci_high_pct": 41.62
+    },
+    "by_sex": {
+      "groups": [
+        {
+          "group": "Female",
+          "total": 314,
+          "survived": 233,
+          "died": 81,
+          "survival_pct": 74.2,
+          "ci_low_pct": 69.09,
+          "ci_high_pct": 78.73,
+          "small_sample": false
+        },
+        {
+          "group": "Male",
+          "total": 577,
+          "survived": 109,
+          "died": 468,
+          "survival_pct": 18.89,
+          "ci_low_pct": 15.91,
+          "ci_high_pct": 22.29,
+          "small_sample": false
+        }
+      ],
+      "test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 891,
+        "statistic": 260.717,
+        "dof": 1,
+        "p_value": 1.1973570627755645e-58,
+        "p_display": "< 0.0001",
+        "cramers_v": 0.5409,
+        "min_expected_count": 120.53,
+        "expected_count_warning": false,
+        "fisher_exact_p": 6.463921564583144e-60,
+        "fisher_p_display": "< 0.0001",
+        "odds_ratio": 0.081
+      }
+    },
+    "by_pclass": {
+      "groups": [
+        {
+          "group": "1st Class",
+          "total": 216,
+          "survived": 136,
+          "died": 80,
+          "survival_pct": 62.96,
+          "ci_low_pct": 56.35,
+          "ci_high_pct": 69.12,
+          "small_sample": false
+        },
+        {
+          "group": "2nd Class",
+          "total": 184,
+          "survived": 87,
+          "died": 97,
+          "survival_pct": 47.28,
+          "ci_low_pct": 40.2,
+          "ci_high_pct": 54.48,
+          "small_sample": false
+        },
+        {
+          "group": "3rd Class",
+          "total": 491,
+          "survived": 119,
+          "died": 372,
+          "survival_pct": 24.24,
+          "ci_low_pct": 20.66,
+          "ci_high_pct": 28.22,
+          "small_sample": false
+        }
+      ],
+      "test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 891,
+        "statistic": 102.889,
+        "dof": 2,
+        "p_value": 4.549251711298793e-23,
+        "p_display": "< 0.0001",
+        "cramers_v": 0.3398,
+        "min_expected_count": 70.63,
+        "expected_count_warning": false
+      }
+    },
+    "by_pclass_and_sex": [
+      {
+        "pclass": "1st Class",
+        "sex": "Female",
+        "total": 94,
+        "survived": 91,
+        "died": 3,
+        "survival_pct": 96.81,
+        "ci_low_pct": 91.03,
+        "ci_high_pct": 98.91,
+        "small_sample": false
+      },
+      {
+        "pclass": "1st Class",
+        "sex": "Male",
+        "total": 122,
+        "survived": 45,
+        "died": 77,
+        "survival_pct": 36.89,
+        "ci_low_pct": 28.85,
+        "ci_high_pct": 45.73,
+        "small_sample": false
+      },
+      {
+        "pclass": "2nd Class",
+        "sex": "Female",
+        "total": 76,
+        "survived": 70,
+        "died": 6,
+        "survival_pct": 92.11,
+        "ci_low_pct": 83.83,
+        "ci_high_pct": 96.33,
+        "small_sample": false
+      },
+      {
+        "pclass": "2nd Class",
+        "sex": "Male",
+        "total": 108,
+        "survived": 17,
+        "died": 91,
+        "survival_pct": 15.74,
+        "ci_low_pct": 10.07,
+        "ci_high_pct": 23.77,
+        "small_sample": false
+      },
+      {
+        "pclass": "3rd Class",
+        "sex": "Female",
+        "total": 144,
+        "survived": 72,
+        "died": 72,
+        "survival_pct": 50.0,
+        "ci_low_pct": 41.94,
+        "ci_high_pct": 58.06,
+        "small_sample": false
+      },
+      {
+        "pclass": "3rd Class",
+        "sex": "Male",
+        "total": 347,
+        "survived": 47,
+        "died": 300,
+        "survival_pct": 13.54,
+        "ci_low_pct": 10.34,
+        "ci_high_pct": 17.55,
+        "small_sample": false
+      }
+    ],
+    "age": {
+      "comparison": {
+        "column": "age",
+        "valid": true,
+        "missing_count": 177,
+        "overall": {
+          "n": 714,
+          "mean": 29.7,
+          "std": 14.53,
+          "median": 28.0,
+          "q1": 20.12,
+          "q3": 38.0,
+          "iqr": 17.88,
+          "min": 0.42,
+          "max": 80.0
+        },
+        "survived": {
+          "n": 290,
+          "mean": 28.34,
+          "std": 14.95,
+          "median": 28.0,
+          "q1": 19.0,
+          "q3": 36.0,
+          "iqr": 17.0,
+          "min": 0.42,
+          "max": 80.0
+        },
+        "died": {
+          "n": 424,
+          "mean": 30.63,
+          "std": 14.17,
+          "median": 28.0,
+          "q1": 21.0,
+          "q3": 39.0,
+          "iqr": 18.0,
+          "min": 1.0,
+          "max": 74.0
+        },
+        "test": "Mann-Whitney U (two-sided)",
+        "u_statistic": 57682.0,
+        "p_value": 0.16049252477737763,
+        "p_display": "0.160",
+        "rank_biserial_r": -0.0618
+      },
+      "by_group": [
+        {
+          "group": "Child (0\u201312)",
+          "total": 69,
+          "survived": 40,
+          "died": 29,
+          "survival_pct": 57.97,
+          "ci_low_pct": 46.21,
+          "ci_high_pct": 68.89,
+          "small_sample": false
+        },
+        {
+          "group": "Teen (13\u201317)",
+          "total": 44,
+          "survived": 21,
+          "died": 23,
+          "survival_pct": 47.73,
+          "ci_low_pct": 33.75,
+          "ci_high_pct": 62.06,
+          "small_sample": false
+        },
+        {
+          "group": "Young Adult (18\u201335)",
+          "total": 384,
+          "survived": 146,
+          "died": 238,
+          "survival_pct": 38.02,
+          "ci_low_pct": 33.31,
+          "ci_high_pct": 42.97,
+          "small_sample": false
+        },
+        {
+          "group": "Middle Adult (36\u201359)",
+          "total": 191,
+          "survived": 76,
+          "died": 115,
+          "survival_pct": 39.79,
+          "ci_low_pct": 33.12,
+          "ci_high_pct": 46.87,
+          "small_sample": false
+        },
+        {
+          "group": "Older Adult (60+)",
+          "total": 26,
+          "survived": 7,
+          "died": 19,
+          "survival_pct": 26.92,
+          "ci_low_pct": 13.7,
+          "ci_high_pct": 46.08,
+          "small_sample": false
+        },
+        {
+          "group": "Missing age",
+          "total": 177,
+          "survived": 52,
+          "died": 125,
+          "survival_pct": 29.38,
+          "ci_low_pct": 23.16,
+          "ci_high_pct": 36.47,
+          "small_sample": false
+        }
+      ],
+      "known_age_group_test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 714,
+        "statistic": 12.6864,
+        "dof": 4,
+        "p_value": 0.012914282153077206,
+        "p_display": "0.013",
+        "cramers_v": 0.1333,
+        "min_expected_count": 10.56,
+        "expected_count_warning": false
+      },
+      "missingness_survival": [
+        {
+          "group": "Recorded age",
+          "total": 714,
+          "survived": 290,
+          "died": 424,
+          "survival_pct": 40.62,
+          "ci_low_pct": 37.07,
+          "ci_high_pct": 44.26,
+          "small_sample": false
+        },
+        {
+          "group": "Missing age",
+          "total": 177,
+          "survived": 52,
+          "died": 125,
+          "survival_pct": 29.38,
+          "ci_low_pct": 23.16,
+          "ci_high_pct": 36.47,
+          "small_sample": false
+        }
+      ],
+      "missingness_test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 891,
+        "statistic": 7.106,
+        "dof": 1,
+        "p_value": 0.007682742096212262,
+        "p_display": "0.008",
+        "cramers_v": 0.0893,
+        "min_expected_count": 67.94,
+        "expected_count_warning": false,
+        "fisher_exact_p": 0.005772265797361906,
+        "fisher_p_display": "0.006",
+        "odds_ratio": 1.6441
+      }
+    },
+    "fare": {
+      "comparison": {
+        "column": "fare",
+        "valid": true,
+        "missing_count": 0,
+        "overall": {
+          "n": 891,
+          "mean": 32.2,
+          "std": 49.69,
+          "median": 14.45,
+          "q1": 7.91,
+          "q3": 31.0,
+          "iqr": 23.09,
+          "min": 0.0,
+          "max": 512.33
+        },
+        "survived": {
+          "n": 342,
+          "mean": 48.4,
+          "std": 66.6,
+          "median": 26.0,
+          "q1": 12.47,
+          "q3": 57.0,
+          "iqr": 44.52,
+          "min": 0.0,
+          "max": 512.33
+        },
+        "died": {
+          "n": 549,
+          "mean": 22.12,
+          "std": 31.39,
+          "median": 10.5,
+          "q1": 7.85,
+          "q3": 26.0,
+          "iqr": 18.15,
+          "min": 0.0,
+          "max": 263.0
+        },
+        "test": "Mann-Whitney U (two-sided)",
+        "u_statistic": 129951.5,
+        "p_value": 4.553477179250237e-22,
+        "p_display": "< 0.0001",
+        "rank_biserial_r": 0.3842
+      },
+      "by_band": [
+        {
+          "group": "\u00a30 (Zero fare)",
+          "total": 15,
+          "survived": 1,
+          "died": 14,
+          "survival_pct": 6.67,
+          "ci_low_pct": 1.19,
+          "ci_high_pct": 29.82,
+          "small_sample": false
+        },
+        {
+          "group": ">\u00a30\u2013\u00a310",
+          "total": 321,
+          "survived": 66,
+          "died": 255,
+          "survival_pct": 20.56,
+          "ci_low_pct": 16.5,
+          "ci_high_pct": 25.32,
+          "small_sample": false
+        },
+        {
+          "group": ">\u00a310\u2013\u00a330",
+          "total": 321,
+          "survived": 139,
+          "died": 182,
+          "survival_pct": 43.3,
+          "ci_low_pct": 37.99,
+          "ci_high_pct": 48.77,
+          "small_sample": false
+        },
+        {
+          "group": ">\u00a330\u2013\u00a380",
+          "total": 160,
+          "survived": 79,
+          "died": 81,
+          "survival_pct": 49.38,
+          "ci_low_pct": 41.73,
+          "ci_high_pct": 57.05,
+          "small_sample": false
+        },
+        {
+          "group": ">\u00a380",
+          "total": 74,
+          "survived": 57,
+          "died": 17,
+          "survival_pct": 77.03,
+          "ci_low_pct": 66.25,
+          "ci_high_pct": 85.13,
+          "small_sample": false
+        }
+      ],
+      "zero_fare_count": 15,
+      "zero_fare_survived": 1,
+      "zero_fare_by_class": {
+        "2nd Class": 6,
+        "1st Class": 5,
+        "3rd Class": 4
+      }
+    },
+    "family_size": {
+      "exact": [
+        {
+          "group": "1",
+          "total": 537,
+          "survived": 163,
+          "died": 374,
+          "survival_pct": 30.35,
+          "ci_low_pct": 26.62,
+          "ci_high_pct": 34.37,
+          "small_sample": false
+        },
+        {
+          "group": "2",
+          "total": 161,
+          "survived": 89,
+          "died": 72,
+          "survival_pct": 55.28,
+          "ci_low_pct": 47.57,
+          "ci_high_pct": 62.75,
+          "small_sample": false
+        },
+        {
+          "group": "3",
+          "total": 102,
+          "survived": 59,
+          "died": 43,
+          "survival_pct": 57.84,
+          "ci_low_pct": 48.15,
+          "ci_high_pct": 66.97,
+          "small_sample": false
+        },
+        {
+          "group": "4",
+          "total": 29,
+          "survived": 21,
+          "died": 8,
+          "survival_pct": 72.41,
+          "ci_low_pct": 54.28,
+          "ci_high_pct": 85.3,
+          "small_sample": false
+        },
+        {
+          "group": "5",
+          "total": 15,
+          "survived": 3,
+          "died": 12,
+          "survival_pct": 20.0,
+          "ci_low_pct": 7.05,
+          "ci_high_pct": 45.19,
+          "small_sample": false
+        },
+        {
+          "group": "6",
+          "total": 22,
+          "survived": 3,
+          "died": 19,
+          "survival_pct": 13.64,
+          "ci_low_pct": 4.75,
+          "ci_high_pct": 33.33,
+          "small_sample": false
+        },
+        {
+          "group": "7",
+          "total": 12,
+          "survived": 4,
+          "died": 8,
+          "survival_pct": 33.33,
+          "ci_low_pct": 13.81,
+          "ci_high_pct": 60.94,
+          "small_sample": true
+        },
+        {
+          "group": "8",
+          "total": 6,
+          "survived": 0,
+          "died": 6,
+          "survival_pct": 0.0,
+          "ci_low_pct": 0.0,
+          "ci_high_pct": 39.03,
+          "small_sample": true
+        },
+        {
+          "group": "11",
+          "total": 7,
+          "survived": 0,
+          "died": 7,
+          "survival_pct": 0.0,
+          "ci_low_pct": 0.0,
+          "ci_high_pct": 35.43,
+          "small_sample": true
+        }
+      ],
+      "grouped": [
+        {
+          "group": "Solo (1)",
+          "total": 537,
+          "survived": 163,
+          "died": 374,
+          "survival_pct": 30.35,
+          "ci_low_pct": 26.62,
+          "ci_high_pct": 34.37,
+          "small_sample": false
+        },
+        {
+          "group": "Small (2\u20134)",
+          "total": 292,
+          "survived": 169,
+          "died": 123,
+          "survival_pct": 57.88,
+          "ci_low_pct": 52.15,
+          "ci_high_pct": 63.4,
+          "small_sample": false
+        },
+        {
+          "group": "Large (5+)",
+          "total": 62,
+          "survived": 10,
+          "died": 52,
+          "survival_pct": 16.13,
+          "ci_low_pct": 9.0,
+          "ci_high_pct": 27.21,
+          "small_sample": false
+        }
+      ],
+      "test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 891,
+        "statistic": 74.5372,
+        "dof": 2,
+        "p_value": 6.522919536640473e-17,
+        "p_display": "< 0.0001",
+        "cramers_v": 0.2892,
+        "min_expected_count": 23.8,
+        "expected_count_warning": false
+      }
+    },
+    "travel_alone": {
+      "groups": [
+        {
+          "group": "With family",
+          "total": 354,
+          "survived": 179,
+          "died": 175,
+          "survival_pct": 50.56,
+          "ci_low_pct": 45.38,
+          "ci_high_pct": 55.74,
+          "small_sample": false
+        },
+        {
+          "group": "Travelling alone",
+          "total": 537,
+          "survived": 163,
+          "died": 374,
+          "survival_pct": 30.35,
+          "ci_low_pct": 26.62,
+          "ci_high_pct": 34.37,
+          "small_sample": false
+        }
+      ],
+      "test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 891,
+        "statistic": 36.0005,
+        "dof": 1,
+        "p_value": 1.9726543846517183e-09,
+        "p_display": "< 0.0001",
+        "cramers_v": 0.201,
+        "min_expected_count": 135.88,
+        "expected_count_warning": false,
+        "fisher_exact_p": 1.8571820805969774e-09,
+        "fisher_p_display": "< 0.0001",
+        "odds_ratio": 2.3469
+      }
+    },
+    "embarkation": {
+      "groups": [
+        {
+          "group": "Cherbourg (C)",
+          "total": 168,
+          "survived": 93,
+          "died": 75,
+          "survival_pct": 55.36,
+          "ci_low_pct": 47.8,
+          "ci_high_pct": 62.67,
+          "small_sample": false
+        },
+        {
+          "group": "Queenstown (Q)",
+          "total": 77,
+          "survived": 30,
+          "died": 47,
+          "survival_pct": 38.96,
+          "ci_low_pct": 28.84,
+          "ci_high_pct": 50.13,
+          "small_sample": false
+        },
+        {
+          "group": "Southampton (S)",
+          "total": 644,
+          "survived": 217,
+          "died": 427,
+          "survival_pct": 33.7,
+          "ci_low_pct": 30.15,
+          "ci_high_pct": 37.43,
+          "small_sample": false
+        },
+        {
+          "group": "Missing",
+          "total": 2,
+          "survived": 2,
+          "died": 0,
+          "survival_pct": 100.0,
+          "ci_low_pct": 34.24,
+          "ci_high_pct": 100.0,
+          "small_sample": true
+        }
+      ],
+      "known_port_test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 889,
+        "statistic": 26.4891,
+        "dof": 2,
+        "p_value": 1.769922284120912e-06,
+        "p_display": "< 0.0001",
+        "cramers_v": 0.1726,
+        "min_expected_count": 29.45,
+        "expected_count_warning": false
+      },
+      "class_mix": [
+        {
+          "port": "Cherbourg (C)",
+          "total": 168,
+          "1st_class_count": 85,
+          "1st_class_pct": 50.6,
+          "2nd_class_count": 17,
+          "2nd_class_pct": 10.12,
+          "3rd_class_count": 66,
+          "3rd_class_pct": 39.29
+        },
+        {
+          "port": "Queenstown (Q)",
+          "total": 77,
+          "1st_class_count": 2,
+          "1st_class_pct": 2.6,
+          "2nd_class_count": 3,
+          "2nd_class_pct": 3.9,
+          "3rd_class_count": 72,
+          "3rd_class_pct": 93.51
+        },
+        {
+          "port": "Southampton (S)",
+          "total": 644,
+          "1st_class_count": 127,
+          "1st_class_pct": 19.72,
+          "2nd_class_count": 164,
+          "2nd_class_pct": 25.47,
+          "3rd_class_count": 353,
+          "3rd_class_pct": 54.81
+        }
+      ],
+      "missing_embarked_count": 2,
+      "missing_embarked_survived": 2
+    },
+    "age_sex_interaction": [
+      {
+        "age_group": "Child (0\u201312)",
+        "sex": "Female",
+        "total": 32,
+        "survived": 19,
+        "died": 13,
+        "survival_pct": 59.38,
+        "ci_low_pct": 42.26,
+        "ci_high_pct": 74.48,
+        "small_sample": false
+      },
+      {
+        "age_group": "Child (0\u201312)",
+        "sex": "Male",
+        "total": 37,
+        "survived": 21,
+        "died": 16,
+        "survival_pct": 56.76,
+        "ci_low_pct": 40.91,
+        "ci_high_pct": 71.33,
+        "small_sample": false
+      },
+      {
+        "age_group": "Teen (13\u201317)",
+        "sex": "Female",
+        "total": 23,
+        "survived": 19,
+        "died": 4,
+        "survival_pct": 82.61,
+        "ci_low_pct": 62.86,
+        "ci_high_pct": 93.02,
+        "small_sample": false
+      },
+      {
+        "age_group": "Teen (13\u201317)",
+        "sex": "Male",
+        "total": 21,
+        "survived": 2,
+        "died": 19,
+        "survival_pct": 9.52,
+        "ci_low_pct": 2.65,
+        "ci_high_pct": 28.91,
+        "small_sample": false
+      },
+      {
+        "age_group": "Young Adult (18\u201335)",
+        "sex": "Female",
+        "total": 133,
+        "survived": 102,
+        "died": 31,
+        "survival_pct": 76.69,
+        "ci_low_pct": 68.82,
+        "ci_high_pct": 83.07,
+        "small_sample": false
+      },
+      {
+        "age_group": "Young Adult (18\u201335)",
+        "sex": "Male",
+        "total": 251,
+        "survived": 44,
+        "died": 207,
+        "survival_pct": 17.53,
+        "ci_low_pct": 13.33,
+        "ci_high_pct": 22.71,
+        "small_sample": false
+      },
+      {
+        "age_group": "Middle Adult (36\u201359)",
+        "sex": "Female",
+        "total": 69,
+        "survived": 53,
+        "died": 16,
+        "survival_pct": 76.81,
+        "ci_low_pct": 65.6,
+        "ci_high_pct": 85.19,
+        "small_sample": false
+      },
+      {
+        "age_group": "Middle Adult (36\u201359)",
+        "sex": "Male",
+        "total": 122,
+        "survived": 23,
+        "died": 99,
+        "survival_pct": 18.85,
+        "ci_low_pct": 12.9,
+        "ci_high_pct": 26.7,
+        "small_sample": false
+      },
+      {
+        "age_group": "Older Adult (60+)",
+        "sex": "Female",
+        "total": 4,
+        "survived": 4,
+        "died": 0,
+        "survival_pct": 100.0,
+        "ci_low_pct": 51.01,
+        "ci_high_pct": 100.0,
+        "small_sample": true
+      },
+      {
+        "age_group": "Older Adult (60+)",
+        "sex": "Male",
+        "total": 22,
+        "survived": 3,
+        "died": 19,
+        "survival_pct": 13.64,
+        "ci_low_pct": 4.75,
+        "ci_high_pct": 33.33,
+        "small_sample": false
+      },
+      {
+        "age_group": "Missing age",
+        "sex": "Female",
+        "total": 53,
+        "survived": 36,
+        "died": 17,
+        "survival_pct": 67.92,
+        "ci_low_pct": 54.52,
+        "ci_high_pct": 78.91,
+        "small_sample": false
+      },
+      {
+        "age_group": "Missing age",
+        "sex": "Male",
+        "total": 124,
+        "survived": 16,
+        "died": 108,
+        "survival_pct": 12.9,
+        "ci_low_pct": 8.1,
+        "ci_high_pct": 19.94,
+        "small_sample": false
+      }
+    ],
+    "deck_missingness_survival": {
+      "groups": [
+        {
+          "group": "Deck recorded",
+          "total": 203,
+          "survived": 136,
+          "died": 67,
+          "survival_pct": 67.0,
+          "ci_low_pct": 60.26,
+          "ci_high_pct": 73.1,
+          "small_sample": false
+        },
+        {
+          "group": "Deck missing",
+          "total": 688,
+          "survived": 206,
+          "died": 482,
+          "survival_pct": 29.94,
+          "ci_low_pct": 26.64,
+          "ci_high_pct": 33.47,
+          "small_sample": false
+        }
+      ],
+      "test": {
+        "test": "Pearson chi-square",
+        "valid": true,
+        "n": 891,
+        "statistic": 89.4346,
+        "dof": 1,
+        "p_value": 3.169404583113415e-21,
+        "p_display": "< 0.0001",
+        "cramers_v": 0.3168,
+        "min_expected_count": 77.92,
+        "expected_count_warning": false,
+        "fisher_exact_p": 4.4001474478756674e-21,
+        "fisher_p_display": "< 0.0001",
+        "odds_ratio": 4.7495
+      }
+    },
+    "correlations": {
+      "variables": [
+        "survived",
+        "pclass",
+        "female",
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "excluded_redundant_variables": [
+        "alive (exact mirror of survived)",
+        "class (exact mirror of pclass)",
+        "embark_town (exact mirror of embarked)",
+        "who / adult_male (derived from sex and age)",
+        "family_size (exact linear sum sibsp + parch + 1)",
+        "alone / is_alone (derived from sibsp + parch == 0)"
+      ],
+      "pairwise_non_missing_n": {
+        "survived": 891,
+        "pclass": 891,
+        "female": 891,
+        "age": 714,
+        "sibsp": 891,
+        "parch": 891,
+        "fare": 891
+      },
+      "spearman": {
+        "survived": {
+          "survived": 1.0,
+          "pclass": -0.34,
+          "female": 0.543,
+          "age": -0.053,
+          "sibsp": 0.089,
+          "parch": 0.138,
+          "fare": 0.324
+        },
+        "pclass": {
+          "survived": -0.34,
+          "pclass": 1.0,
+          "female": -0.136,
+          "age": -0.362,
+          "sibsp": -0.043,
+          "parch": -0.023,
+          "fare": -0.688
+        },
+        "female": {
+          "survived": 0.543,
+          "pclass": -0.136,
+          "female": 1.0,
+          "age": -0.083,
+          "sibsp": 0.195,
+          "parch": 0.255,
+          "fare": 0.26
+        },
+        "age": {
+          "survived": -0.053,
+          "pclass": -0.362,
+          "female": -0.083,
+          "age": 1.0,
+          "sibsp": -0.182,
+          "parch": -0.254,
+          "fare": 0.135
+        },
+        "sibsp": {
+          "survived": 0.089,
+          "pclass": -0.043,
+          "female": 0.195,
+          "age": -0.182,
+          "sibsp": 1.0,
+          "parch": 0.45,
+          "fare": 0.447
+        },
+        "parch": {
+          "survived": 0.138,
+          "pclass": -0.023,
+          "female": 0.255,
+          "age": -0.254,
+          "sibsp": 0.45,
+          "parch": 1.0,
+          "fare": 0.41
+        },
+        "fare": {
+          "survived": 0.324,
+          "pclass": -0.688,
+          "female": 0.26,
+          "age": 0.135,
+          "sibsp": 0.447,
+          "parch": 0.41,
+          "fare": 1.0
+        }
+      },
+      "pearson": {
+        "survived": {
+          "survived": 1.0,
+          "pclass": -0.338,
+          "female": 0.543,
+          "age": -0.077,
+          "sibsp": -0.035,
+          "parch": 0.082,
+          "fare": 0.257
+        },
+        "pclass": {
+          "survived": -0.338,
+          "pclass": 1.0,
+          "female": -0.132,
+          "age": -0.369,
+          "sibsp": 0.083,
+          "parch": 0.018,
+          "fare": -0.549
+        },
+        "female": {
+          "survived": 0.543,
+          "pclass": -0.132,
+          "female": 1.0,
+          "age": -0.093,
+          "sibsp": 0.115,
+          "parch": 0.245,
+          "fare": 0.182
+        },
+        "age": {
+          "survived": -0.077,
+          "pclass": -0.369,
+          "female": -0.093,
+          "age": 1.0,
+          "sibsp": -0.308,
+          "parch": -0.189,
+          "fare": 0.096
+        },
+        "sibsp": {
+          "survived": -0.035,
+          "pclass": 0.083,
+          "female": 0.115,
+          "age": -0.308,
+          "sibsp": 1.0,
+          "parch": 0.415,
+          "fare": 0.16
+        },
+        "parch": {
+          "survived": 0.082,
+          "pclass": 0.018,
+          "female": 0.245,
+          "age": -0.189,
+          "sibsp": 0.415,
+          "parch": 1.0,
+          "fare": 0.216
+        },
+        "fare": {
+          "survived": 0.257,
+          "pclass": -0.549,
+          "female": 0.182,
+          "age": 0.096,
+          "sibsp": 0.16,
+          "parch": 0.216,
+          "fare": 1.0
+        }
+      }
+    }
+  },
+  "figures": [
+    "01_overall_survival.png",
+    "02_survival_by_sex.png",
+    "03_survival_by_pclass.png",
+    "04_age_distribution.png",
+    "05_fare_distribution.png",
+    "06_age_by_survival.png",
+    "07_survival_by_age_group.png",
+    "08_family_size_survival.png",
+    "09_embarkation_survival.png",
+    "10_age_sex_interaction.png",
+    "11_correlation_heatmap.png"
+  ],
+  "figure_count": 11,
+  "hero_image": {
+    "title": "RMS Titanic departing Southampton on April 10, 1912",
+    "photographer": "Francis Godolphin Osbourne Stuart (1843\u20131923)",
+    "date": "10 April 1912",
+    "license": "Public domain (PD-old-100-expired)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
+    "local_path": "assets/images/rms-titanic-southampton-1912.jpg",
+    "exists": true,
+    "width": 1400,
+    "height": 1030,
+    "size_bytes": 251122
+  }
+}
