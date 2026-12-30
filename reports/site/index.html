@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Titanic — A Data-Driven Investigation of Passenger Survival</title>
+  <meta
+    name="description"
+    content="Exploratory data analysis of 891 Titanic passenger records examining survival across sex, ticket class, age, fare, family structure, embarkation port, and data quality limits."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>DATA INVESTIGATION / 001</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >Menu</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary sections">
+        <ul class="nav-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data-quality">Data Quality</a></li>
+          <li><a href="#demographics">Sex &amp; Class</a></li>
+          <li><a href="#age-fare">Age &amp; Fare</a></li>
+          <li><a href="#context">Family &amp; Port</a></li>
+          <li><a href="#interactions">Interactions</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">DATA INVESTIGATION / 001</p>
+          <h1 id="hero-title">THE TITANIC</h1>
+          <p class="hero-subtitle">A Data-Driven Investigation of Passenger Survival</p>
+          <p class="hero-lead">
+            An exploratory statistical study of 891 passenger records from the curated
+            seaborn Titanic table, testing how demographic traits, ticket class, fare, family
+            structure, embarkation port, and missing records relate to observed survival outcomes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#findings">Read key findings</a>
+            <a class="btn btn-secondary" href="#demographics">Explore charts</a>
+          </div>
+          <dl class="hero-meta">
+            <div>
+              <dt>Observations</dt>
+              <dd>891 rows · 15 raw cols</dd>
+            </div>
+            <div>
+              <dt>Dataset SHA-256</dt>
+              <dd title="81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2">81787d320d7f7b03…</dd>
+            </div>
+            <div>
+              <dt>Retrieved</dt>
+              <dd>2026-12-31</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-frame">
+            <img
+              src="assets/images/rms-titanic-southampton-1912.jpg"
+              alt="Historical black-and-white photograph of RMS Titanic departing Southampton on April 10, 1912."
+              width="1400"
+              height="1030"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>
+            RMS Titanic departing Southampton on April 10, 1912. Photograph by Francis Godolphin Osbourne Stuart (1843–1923),
+            10 April 1912. Public domain (PD-old-100-expired).
+            <a href="https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="ledger-strip" aria-label="Headline dataset statistics">
+      <div class="container">
+        <dl class="ledger-grid">
+          <div class="ledger-item">
+            <dt>Overall survival</dt>
+            <dd>38.4%</dd>
+            <span class="ledger-note">342 of 891 passengers (95% CI 35.2%–41.6%)</span>
+          </div>
+          <div class="ledger-item is-accent">
+            <dt>Female vs male survival</dt>
+            <dd>74.2% / 18.9%</dd>
+            <span class="ledger-note">55.3 percentage-point difference</span>
+          </div>
+          <div class="ledger-item">
+            <dt>1st vs 3rd class survival</dt>
+            <dd>63.0% / 24.2%</dd>
+            <span class="ledger-note">38.7 percentage-point difference</span>
+          </div>
+          <div class="ledger-item is-accent">
+            <dt>Incomplete key fields</dt>
+            <dd>77.2% / 19.9%</dd>
+            <span class="ledger-note">Deck missing (688) · Age missing (177)</span>
+          </div>
+        </dl>
+      </div>
+    </aside>
+
+    <section id="overview" class="band" aria-labelledby="overview-title">
+      <div class="container prose-columns">
+        <div>
+          <p class="section-id">01 · Scope &amp; Purpose</p>
+          <h2 id="overview-title" class="section-title">What This Investigation Examines</h2>
+          <p>
+            The sinking of the RMS <em>Titanic</em> in April 1912 left behind passenger lists that
+            continue to serve as a standard benchmark for exploratory statistics. Because those
+            records are observational and incomplete, careless summaries often turn correlation into
+            storytelling. This report takes a narrower, verifiable stance: it documents what the
+            891-row <code>seaborn-data</code> extract actually contains, quantifies group survival
+            rates with exact denominators and uncertainty intervals, and states where missingness or
+            confounding prevents firm conclusions.
+          </p>
+          <p>
+            The analysis is strictly exploratory. No predictive classifier or machine-learning
+            pipeline is trained here; the objective is accurate description, transparent data
+            cleaning, and reproducible calculation backed by automated tests and a single generated
+            summary file (<code>data/processed/summary.json</code>).
+          </p>
+          <p>
+            All raw observations come verbatim from
+            <a href="https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv" target="_blank" rel="noopener noreferrer">mwaskom/seaborn-data (titanic.csv)</a>,
+            comprising 891 rows and 15 columns
+            (6 numeric, 2 boolean,
+            and 7 categorical/text columns). The raw file is
+            never edited in place; derived features are saved separately under
+            <code>data/processed/titanic_enriched.csv</code>.
+          </p>
+        </div>
+        <aside class="aside-ledger" aria-label="Research questions index">
+          <h3>Ten Research Questions</h3>
+          <ol class="question-index">
+            <li><a href="#q1-overall">What proportion of passengers survived?</a></li>
+            <li><a href="#q2-sex">Did survival differ by sex?</a></li>
+            <li><a href="#q3-class">Did passenger class relate to survival?</a></li>
+            <li><a href="#q4-age-dist">How did age relate to survival?</a></li>
+            <li><a href="#q5-fare">How did fares differ by survival outcome?</a></li>
+            <li><a href="#q6-family">Did family size relate to survival?</a></li>
+            <li><a href="#q6-family">Did travelling alone relate to survival?</a></li>
+            <li><a href="#q8-embarkation">Did embarkation port show differences?</a></li>
+            <li><a href="#q9-interaction">How did age and sex patterns interact?</a></li>
+            <li><a href="#data-quality">What data quality limitations affect interpretation?</a></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="data-quality" class="band band-alt" aria-labelledby="quality-title">
+      <div class="container">
+        <p class="section-id">02 · Data Quality Audit</p>
+        <h2 id="quality-title" class="section-title">Missingness, Apparent Duplicates, and Redundant Columns</h2>
+        <p class="section-lead">
+          Three structural properties of seaborn's Titanic table shape every statistic below:
+          missing cabin-deck and age entries, exact duplicate rows created when identifiers were
+          dropped upstream, and six columns that mirror or deterministically repeat other columns.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 1 · Missing values and data types across all 15 raw columns (n = 891)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col" class="num">Present</th>
+                <th scope="col" class="num">Missing</th>
+                <th scope="col" class="num">Missing %</th>
+                <th scope="col">Completeness gap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <th scope="row"><code>deck</code></th>
+              <td><code>str</code></td>
+              <td class="num">203</td>
+              <td class="num">688</td>
+              <td class="num">77.22%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:77.2%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>age</code></th>
+              <td><code>float64</code></td>
+              <td class="num">714</td>
+              <td class="num">177</td>
+              <td class="num">19.87%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:19.9%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>embark_town</code></th>
+              <td><code>str</code></td>
+              <td class="num">889</td>
+              <td class="num">2</td>
+              <td class="num">0.22%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:0.2%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>embarked</code></th>
+              <td><code>str</code></td>
+              <td class="num">889</td>
+              <td class="num">2</td>
+              <td class="num">0.22%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:0.2%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>adult_male</code></th>
+              <td><code>bool</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>alive</code></th>
+              <td><code>str</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>alone</code></th>
+              <td><code>bool</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>class</code></th>
+              <td><code>str</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>fare</code></th>
+              <td><code>float64</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>parch</code></th>
+              <td><code>int64</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>pclass</code></th>
+              <td><code>int64</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>sex</code></th>
+              <td><code>str</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>sibsp</code></th>
+              <td><code>int64</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>survived</code></th>
+              <td><code>int64</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+<tr>
+              <th scope="row"><code>who</code></th>
+              <td><code>str</code></td>
+              <td class="num">891</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="bar-cell">
+                <div class="mini-bar" aria-hidden="true">
+                  <div class="mini-bar-track"><div class="mini-bar-fill is-ok" style="width:0.0%"></div></div>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-grid">
+          <div class="note-box" style="margin-block:0;">
+            <span class="note-label">Non-Random Missingness</span>
+            <p>
+              Missingness is informative rather than uniform. Passengers with a recorded deck survived
+              at <strong>67.0%</strong> (136/203),
+              versus <strong>29.9%</strong> (206/688)
+              when deck is absent (χ² = 89.4, p < 0.0001).
+              Likewise, passengers with recorded age survived at <strong>40.6%</strong>
+              versus <strong>29.4%</strong> when age is missing
+              (p 0.008). Only 2 rows lack embarkation port.
+            </p>
+          </div>
+          <div class="note-box" style="margin-block:0;">
+            <span class="note-label">Why 107 Duplicate Rows Exist</span>
+            <p>
+              Exact full-row matching flags <strong>107</strong> extra rows
+              (12.0% of the table, spanning 160
+              total rows across 53 repeated profiles). Because this
+              extract removes passenger name, ticket number, and cabin code, distinct individuals with
+              identical class, sex, fare, and missing fields collide. No rows are dropped automatically.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:2rem;">
+          <table class="data-table">
+            <caption>Table 2 · Tukey 1.5 × IQR outlier diagnostics for numeric variables</caption>
+            <thead>
+              <tr>
+                <th scope="col">Column</th>
+                <th scope="col" class="num">n</th>
+                <th scope="col" class="num">Min</th>
+                <th scope="col" class="num">Q1</th>
+                <th scope="col" class="num">Median</th>
+                <th scope="col" class="num">Q3</th>
+                <th scope="col" class="num">Max</th>
+                <th scope="col" class="num">Upper Fence</th>
+                <th scope="col" class="num">Outliers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <th scope="row"><code>age</code></th>
+              <td class="num">714</td>
+              <td class="num">0.42</td>
+              <td class="num">20.12</td>
+              <td class="num">28.00</td>
+              <td class="num">38.00</td>
+              <td class="num">80.00</td>
+              <td class="num">64.81</td>
+              <td class="num">11 (1.5%)</td>
+            </tr>
+<tr>
+              <th scope="row"><code>fare</code></th>
+              <td class="num">891</td>
+              <td class="num">0.00</td>
+              <td class="num">7.91</td>
+              <td class="num">14.45</td>
+              <td class="num">31.00</td>
+              <td class="num">512.33</td>
+              <td class="num">65.63</td>
+              <td class="num">116 (13.0%)</td>
+            </tr>
+<tr>
+              <th scope="row"><code>sibsp</code></th>
+              <td class="num">891</td>
+              <td class="num">0.00</td>
+              <td class="num">0.00</td>
+              <td class="num">0.00</td>
+              <td class="num">1.00</td>
+              <td class="num">8.00</td>
+              <td class="num">2.50</td>
+              <td class="num">46 (5.2%)</td>
+            </tr>
+<tr>
+              <th scope="row"><code>parch</code></th>
+              <td class="num">891</td>
+              <td class="num">0.00</td>
+              <td class="num">0.00</td>
+              <td class="num">0.00</td>
+              <td class="num">0.00</td>
+              <td class="num">6.00</td>
+              <td class="num">0.00</td>
+              <td class="num">213 (23.9%)</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.93rem;color:var(--muted);">
+          Note on numeric extremes: all 11 age outliers sit in the upper tail
+          above 64.8 years (plausible older adults up to 80), and
+          116 fare outliers sit above £65.63 (reflecting
+          luxury suites and shared multi-passenger tickets rather than parsing errors).
+        </p>
+
+        <div class="table-wrap" style="margin-top:1.75rem;">
+          <table class="data-table">
+            <caption>Table 3 · Deterministic redundant columns verified programmatically (0 mismatches = exact duplicate)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Redundant column</th>
+                <th scope="col" class="num">Mismatches</th>
+                <th scope="col">Relationship to core columns</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+          <th scope="row"><code>class</code></th>
+          <td class="num">0</td>
+          <td>Text mirror of ordinal integer <code>pclass</code> (1=First, 2=Second, 3=Third).</td>
+        </tr>
+<tr>
+          <th scope="row"><code>alive</code></th>
+          <td class="num">0</td>
+          <td>Text mirror of binary target <code>survived</code> (0=no, 1=yes).</td>
+        </tr>
+<tr>
+          <th scope="row"><code>embark_town</code></th>
+          <td class="num">0</td>
+          <td>Full port name mirroring <code>embarked</code> (C=Cherbourg, Q=Queenstown, S=Southampton).</td>
+        </tr>
+<tr>
+          <th scope="row"><code>alone</code></th>
+          <td class="num">0</td>
+          <td>Deterministic flag equal to <code>(sibsp + parch) == 0</code>.</td>
+        </tr>
+<tr>
+          <th scope="row"><code>who</code></th>
+          <td class="num">0</td>
+          <td>Deterministic grouping derived from <code>sex</code> and <code>age</code> (&lt; 16 classified as child).</td>
+        </tr>
+<tr>
+          <th scope="row"><code>adult_male</code></th>
+          <td class="num">0</td>
+          <td>Deterministic flag derived from <code>sex == &#x27;male&#x27;</code> and <code>age &gt;= 16</code>.</td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="demographics" class="band" aria-labelledby="demographics-title">
+      <div class="container">
+        <p class="section-id">03 · Baseline, Sex &amp; Class</p>
+        <h2 id="demographics-title" class="section-title">Overall Outcome and Primary Demographic Divides</h2>
+        <p class="section-lead">
+          Select any figure plate to open an enlarged view with keyboard navigation (arrow keys and Escape).
+        </p>
+        
+      <article id="q1-overall" class="figure-plate">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/01_overall_survival.png"
+            data-lightbox-alt="Horizontal bar chart showing 549 passengers (61.6%) did not survive and 342 passengers (38.4%) survived out of 891 records."
+            data-lightbox-title="Overall Survival Distribution"
+            data-lightbox-caption="Figure 1 · n = 891 records; 95% Wilson CI: 35.2%–41.6%"
+            aria-label="Enlarge figure: Overall Survival Distribution"
+          >
+            <img src="assets/images/figures/01_overall_survival.png" alt="Horizontal bar chart showing 549 passengers (61.6%) did not survive and 342 passengers (38.4%) survived out of 891 records." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 1 · n = 891 records; 95% Wilson CI: 35.2%–41.6%</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/01_overall_survival.png"
+              data-lightbox-alt="Horizontal bar chart showing 549 passengers (61.6%) did not survive and 342 passengers (38.4%) survived out of 891 records."
+              data-lightbox-title="Overall Survival Distribution"
+              data-lightbox-caption="Figure 1 · n = 891 records; 95% Wilson CI: 35.2%–41.6%"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q1 · Baseline Outcome</p>
+          <h3>Overall Survival Distribution</h3>
+          <dl class="stat-pair">
+            <div><dt>Survived</dt><dd>342 / 891 (38.4%)</dd></div>
+<div><dt>Did not survive</dt><dd>549 / 891 (61.6%)</dd></div>
+          </dl>
+          <p>In this 891-record subset, 342 passengers survived (38.4%, 95% Wilson CI 35.2%–41.6%) and 549 did not (61.6%). That baseline proportion serves as the reference line across every subsequent subgroup comparison.</p>
+<p>Note that this table does not cover everyone aboard the RMS Titanic: it excludes crew and unrecorded passengers outside the 891-row seaborn-data extract.</p>
+          <p class="caveat-line">Every percentage in this publication reports its exact numerator and denominator rather than assuming a complete ship manifest.</p>
+        </div>
+      </article>
+        
+      <article id="q2-sex" class="figure-plate is-reversed">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/02_survival_by_sex.png"
+            data-lightbox-alt="Bar chart with 95% Wilson confidence intervals showing female survival of 74.2% (233/314) versus male survival of 18.9% (109/577)."
+            data-lightbox-title="Survival Rate by Sex"
+            data-lightbox-caption="Figure 2 · χ² = 260.7, p &lt; 0.0001, Cramér&#x27;s V = 0.54"
+            aria-label="Enlarge figure: Survival Rate by Sex"
+          >
+            <img src="assets/images/figures/02_survival_by_sex.png" alt="Bar chart with 95% Wilson confidence intervals showing female survival of 74.2% (233/314) versus male survival of 18.9% (109/577)." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 2 · χ² = 260.7, p &lt; 0.0001, Cramér&#x27;s V = 0.54</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/02_survival_by_sex.png"
+              data-lightbox-alt="Bar chart with 95% Wilson confidence intervals showing female survival of 74.2% (233/314) versus male survival of 18.9% (109/577)."
+              data-lightbox-title="Survival Rate by Sex"
+              data-lightbox-caption="Figure 2 · χ² = 260.7, p &lt; 0.0001, Cramér&#x27;s V = 0.54"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q2 · Recorded Sex</p>
+          <h3>Survival Rate by Sex</h3>
+          <dl class="stat-pair">
+            <div><dt>Female</dt><dd>233/314 (74.2%)</dd></div>
+<div><dt>Male</dt><dd>109/577 (18.9%)</dd></div>
+          </dl>
+          <p>Recorded sex exhibits the largest single-variable gap in this dataset: 74.2% of female passengers survived compared with 18.9% of male passengers, a difference of 55.3 percentage points.</p>
+<p>A Pearson chi-square test rejects independence (χ² = 260.72, df = 1, p &lt; 0.0001, Cramér&#x27;s V = 0.541). Fisher&#x27;s exact test produces p &lt; 0.0001. Observed patterns align with documented evacuation priority, though this observational table cannot isolate individual crew decisions or cabin access.</p>
+          <p class="caveat-line">Sex strongly interacts with passenger class: third-class female survival differs sharply from first-class female survival.</p>
+        </div>
+      </article>
+        
+      <article id="q3-class" class="figure-plate">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/03_survival_by_pclass.png"
+            data-lightbox-alt="Bar chart showing survival rates falling monotonically across passenger class: 1st Class 63.0% (136/216), 2nd Class 47.3% (87/184), 3rd Class 24.2% (119/491)."
+            data-lightbox-title="Survival Rate by Passenger Class"
+            data-lightbox-caption="Figure 3 · χ² = 102.9, p &lt; 0.0001, Cramér&#x27;s V = 0.34"
+            aria-label="Enlarge figure: Survival Rate by Passenger Class"
+          >
+            <img src="assets/images/figures/03_survival_by_pclass.png" alt="Bar chart showing survival rates falling monotonically across passenger class: 1st Class 63.0% (136/216), 2nd Class 47.3% (87/184), 3rd Class 24.2% (119/491)." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 3 · χ² = 102.9, p &lt; 0.0001, Cramér&#x27;s V = 0.34</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/03_survival_by_pclass.png"
+              data-lightbox-alt="Bar chart showing survival rates falling monotonically across passenger class: 1st Class 63.0% (136/216), 2nd Class 47.3% (87/184), 3rd Class 24.2% (119/491)."
+              data-lightbox-title="Survival Rate by Passenger Class"
+              data-lightbox-caption="Figure 3 · χ² = 102.9, p &lt; 0.0001, Cramér&#x27;s V = 0.34"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q3 · Ticket Class</p>
+          <h3>Survival Rate by Passenger Class</h3>
+          <dl class="stat-pair">
+            <div><dt>1st vs 3rd gap</dt><dd>38.7 pp</dd></div>
+<div><dt>2nd Class</dt><dd>87/184 (47.3%)</dd></div>
+          </dl>
+          <p>Survival declined steadily across recorded ticket class: 63.0% in 1st class (136/216), 47.3% in 2nd class (87/184), and 24.2% in 3rd class (119/491).</p>
+<p>Chi-square analysis shows strong association (χ² = 102.89, df = 2, p &lt; 0.0001, Cramér&#x27;s V = 0.340). Because class proxies fare, deck location, embarkation port, and sex mix simultaneously, it should not be read as an isolated causal factor.</p>
+          <p class="caveat-line">Third-class passengers also formed the largest share of records (n = 491), pulling the ship-wide average downward.</p>
+        </div>
+      </article>
+
+        <div class="table-wrap" style="margin-top:1.25rem;">
+          <table class="data-table">
+            <caption>Table 4 · Survival rate cross-tabulated by passenger class and recorded sex</caption>
+            <thead>
+              <tr>
+                <th scope="col">Passenger class</th>
+                <th scope="col">Sex</th>
+                <th scope="col" class="num">Survived / Total</th>
+                <th scope="col" class="num">Survival %</th>
+                <th scope="col" class="num">95% Wilson CI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+          <th scope="row">1st Class</th>
+          <td>Female</td>
+          <td class="num">91 / 94</td>
+          <td class="num">96.8%</td>
+          <td class="num">91.0%–98.9%</td>
+        </tr>
+<tr>
+          <th scope="row">1st Class</th>
+          <td>Male</td>
+          <td class="num">45 / 122</td>
+          <td class="num">36.9%</td>
+          <td class="num">28.9%–45.7%</td>
+        </tr>
+<tr>
+          <th scope="row">2nd Class</th>
+          <td>Female</td>
+          <td class="num">70 / 76</td>
+          <td class="num">92.1%</td>
+          <td class="num">83.8%–96.3%</td>
+        </tr>
+<tr>
+          <th scope="row">2nd Class</th>
+          <td>Male</td>
+          <td class="num">17 / 108</td>
+          <td class="num">15.7%</td>
+          <td class="num">10.1%–23.8%</td>
+        </tr>
+<tr>
+          <th scope="row">3rd Class</th>
+          <td>Female</td>
+          <td class="num">72 / 144</td>
+          <td class="num">50.0%</td>
+          <td class="num">41.9%–58.1%</td>
+        </tr>
+<tr>
+          <th scope="row">3rd Class</th>
+          <td>Male</td>
+          <td class="num">47 / 347</td>
+          <td class="num">13.5%</td>
+          <td class="num">10.3%–17.6%</td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="age-fare" class="band band-alt" aria-labelledby="age-fare-title">
+      <div class="container">
+        <p class="section-id">04 · Age &amp; Ticket Price</p>
+        <h2 id="age-fare-title" class="section-title">Life Stage, Skewed Fares, and Non-Parametric Tests</h2>
+        <p class="section-lead">
+          Because both fare and age deviate from symmetry, comparisons use medians, interquartile ranges,
+          two-sided Mann-Whitney U tests, and explicit life-stage buckets rather than relying on means alone.
+        </p>
+        
+      <article id="q4-age-dist" class="figure-plate">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/04_age_distribution.png"
+            data-lightbox-alt="Histogram of recorded passenger ages (n = 714) with median 28.0 years and mean 29.7 years."
+            data-lightbox-title="Recorded Passenger Age Distribution"
+            data-lightbox-caption="Figure 4 · Known age n = 714; missing n = 177"
+            aria-label="Enlarge figure: Recorded Passenger Age Distribution"
+          >
+            <img src="assets/images/figures/04_age_distribution.png" alt="Histogram of recorded passenger ages (n = 714) with median 28.0 years and mean 29.7 years." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 4 · Known age n = 714; missing n = 177</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/04_age_distribution.png"
+              data-lightbox-alt="Histogram of recorded passenger ages (n = 714) with median 28.0 years and mean 29.7 years."
+              data-lightbox-title="Recorded Passenger Age Distribution"
+              data-lightbox-caption="Figure 4 · Known age n = 714; missing n = 177"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q4a · Distribution</p>
+          <h3>Recorded Passenger Age Distribution</h3>
+          <dl class="stat-pair">
+            <div><dt>Median / Mean</dt><dd>28.0 / 29.7 yrs</dd></div>
+<div><dt>IQR (Q1–Q3)</dt><dd>20.1–38.0 yrs</dd></div>
+          </dl>
+          <p>Recorded ages span 0.42 to 80.0 years (mean 29.7, median 28.0, SD 14.5). The distribution concentrates among young adults between 18 and 35, with a smaller infant and child mode below age 10.</p>
+<p>Crucially, 177 of 891 records (19.9%) have no recorded age and are omitted from this histogram rather than filled with a fabricated median.</p>
+          <p class="caveat-line">Fractional ages below 1.0 represent infants recorded in months; older ages show slight integer rounding in historical records.</p>
+        </div>
+      </article>
+        
+      <article id="q5-fare" class="figure-plate is-reversed">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/05_fare_distribution.png"
+            data-lightbox-alt="Two-panel figure with a right-skewed fare histogram (median £14.45, mean £32.20) and symlog boxplot comparing survivors (median £26.00) with non-survivors (median £10.50)."
+            data-lightbox-title="Fare Distribution and Survival Comparison"
+            data-lightbox-caption="Figure 5 · Mann-Whitney p &lt; 0.0001, rank-biserial r = +0.38"
+            aria-label="Enlarge figure: Fare Distribution and Survival Comparison"
+          >
+            <img src="assets/images/figures/05_fare_distribution.png" alt="Two-panel figure with a right-skewed fare histogram (median £14.45, mean £32.20) and symlog boxplot comparing survivors (median £26.00) with non-survivors (median £10.50)." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 5 · Mann-Whitney p &lt; 0.0001, rank-biserial r = +0.38</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/05_fare_distribution.png"
+              data-lightbox-alt="Two-panel figure with a right-skewed fare histogram (median £14.45, mean £32.20) and symlog boxplot comparing survivors (median £26.00) with non-survivors (median £10.50)."
+              data-lightbox-title="Fare Distribution and Survival Comparison"
+              data-lightbox-caption="Figure 5 · Mann-Whitney p &lt; 0.0001, rank-biserial r = +0.38"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q5 · Ticket Fare</p>
+          <h3>Fare Distribution and Survival Comparison</h3>
+          <dl class="stat-pair">
+            <div><dt>Survivor median fare</dt><dd>£26.00 (IQR £44.52)</dd></div>
+<div><dt>Non-survivor median</dt><dd>£10.50 (IQR £18.15)</dd></div>
+          </dl>
+          <p>Ticket fares are heavily right-skewed (median £14.45 vs mean £32.20, maximum £512.33), producing 116 Tukey IQR outliers above £65.63. Survivors recorded a higher median fare (£26.00) than non-survivors (£10.50); Mann-Whitney U = 129952, p &lt; 0.0001, rank-biserial r = +0.384.</p>
+<p>By interpretable band, passengers paying over £80 survived at 77.0% (57/74), compared with 20.6% (66/321) in the &gt;£0–£10 band. Notably, 15 records list a £0 fare (1 survived), likely reflecting complimentary, staff, or transfer tickets rather than data corruption.</p>
+          <p class="caveat-line">In historical Titanic manifests, shared group tickets sometimes record the combined party fare on each row, inflating apparent per-person prices.</p>
+        </div>
+      </article>
+        
+      <article id="q4-age-survival" class="figure-plate">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/06_age_by_survival.png"
+            data-lightbox-alt="Kernel density and boxplot comparing recorded age for survivors (median 28.0 yrs) and non-survivors (median 28.0 yrs)."
+            data-lightbox-title="Age Distribution by Survival Outcome"
+            data-lightbox-caption="Figure 6 · Known age n = 714; Mann-Whitney p 0.160"
+            aria-label="Enlarge figure: Age Distribution by Survival Outcome"
+          >
+            <img src="assets/images/figures/06_age_by_survival.png" alt="Kernel density and boxplot comparing recorded age for survivors (median 28.0 yrs) and non-survivors (median 28.0 yrs)." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 6 · Known age n = 714; Mann-Whitney p 0.160</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/06_age_by_survival.png"
+              data-lightbox-alt="Kernel density and boxplot comparing recorded age for survivors (median 28.0 yrs) and non-survivors (median 28.0 yrs)."
+              data-lightbox-title="Age Distribution by Survival Outcome"
+              data-lightbox-caption="Figure 6 · Known age n = 714; Mann-Whitney p 0.160"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q4b · Continuous Comparison</p>
+          <h3>Age Distribution by Survival Outcome</h3>
+          <dl class="stat-pair">
+            <div><dt>Survived median</dt><dd>28.0 yrs (n=290)</dd></div>
+<div><dt>Did not survive</dt><dd>28.0 yrs (n=424)</dd></div>
+          </dl>
+          <p>Across all known-age records, overall median age is similar between outcomes: 28.0 years for survivors versus 28.0 years for non-survivors. A two-sided Mann-Whitney U test gives U = 57682, p 0.160, rank-biserial r = -0.062.</p>
+<p>Summary medians mask a clear shape difference in the left tail: the survivor density rises noticeably among young children (under age 10), while the non-survivor density peaks sharply across young adult ages (roughly 20–30).</p>
+          <p class="caveat-line">Missing-age records (177 rows) survived at 29.4% versus 40.6% for known-age rows (p 0.008), confirming non-random missingness.</p>
+        </div>
+      </article>
+        
+      <article id="q4-age-groups" class="figure-plate is-reversed">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/07_survival_by_age_group.png"
+            data-lightbox-alt="Bar chart showing survival rates across five known age bands plus an explicit Missing age bar, led by Child (0–12) at 58.0% and lowest among Older Adult (60+) at 26.9% and Missing age at 29.4%."
+            data-lightbox-title="Survival Rate by Age Group"
+            data-lightbox-caption="Figure 7 · Known-age groups χ² = 12.7, p 0.013, V = 0.13"
+            aria-label="Enlarge figure: Survival Rate by Age Group"
+          >
+            <img src="assets/images/figures/07_survival_by_age_group.png" alt="Bar chart showing survival rates across five known age bands plus an explicit Missing age bar, led by Child (0–12) at 58.0% and lowest among Older Adult (60+) at 26.9% and Missing age at 29.4%." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 7 · Known-age groups χ² = 12.7, p 0.013, V = 0.13</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/07_survival_by_age_group.png"
+              data-lightbox-alt="Bar chart showing survival rates across five known age bands plus an explicit Missing age bar, led by Child (0–12) at 58.0% and lowest among Older Adult (60+) at 26.9% and Missing age at 29.4%."
+              data-lightbox-title="Survival Rate by Age Group"
+              data-lightbox-caption="Figure 7 · Known-age groups χ² = 12.7, p 0.013, V = 0.13"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q4c · Life Stages</p>
+          <h3>Survival Rate by Age Group</h3>
+          <dl class="stat-pair">
+            <div><dt>Child (0–12)</dt><dd>40/69 (58.0%)</dd></div>
+<div><dt>Older Adult (60+)</dt><dd>7/26 (26.9%)</dd></div>
+          </dl>
+          <p>Grouping known ages by life stage clarifies the non-linear pattern hidden by simple averages. Children aged 0–12 survived at 58.0% (40/69), whereas older adults aged 60+ survived at 26.9% (7/26).</p>
+<p>On the five known-age categories alone, chi-square rejects equal rates (χ² = 12.69, df = 4, p 0.013, Cramér&#x27;s V = 0.133). Displaying the 177 missing-age rows separately (29.4% survived) highlights how dropping them silently shifts overall survival estimates upward.</p>
+          <p class="caveat-line">Older Adult (60+) contains only n = 26 records (95% Wilson CI 13.7%–46.1%), so small-sample uncertainty is wide.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="context" class="band" aria-labelledby="context-title">
+      <div class="container">
+        <p class="section-id">05 · Party Structure &amp; Port</p>
+        <h2 id="context-title" class="section-title">Family Size, Solo Travel, and Embarkation Confounding</h2>
+        <p class="section-lead">
+          Derived party counts expose non-linear group differences, while departure-port comparisons show
+          why unadjusted subgroup rates can mislead without checking class composition.
+        </p>
+        
+      <article id="q6-family" class="figure-plate">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/08_family_size_survival.png"
+            data-lightbox-alt="Two-panel bar chart of survival by exact family size (1 to 11) and grouped party size: Solo (1) 30.4%, Small (2–4) 57.9%, Large (5+) 16.1%."
+            data-lightbox-title="Family Size and Travelling Alone"
+            data-lightbox-caption="Figure 8 · Grouped party χ² = 74.5, p &lt; 0.0001, V = 0.29"
+            aria-label="Enlarge figure: Family Size and Travelling Alone"
+          >
+            <img src="assets/images/figures/08_family_size_survival.png" alt="Two-panel bar chart of survival by exact family size (1 to 11) and grouped party size: Solo (1) 30.4%, Small (2–4) 57.9%, Large (5+) 16.1%." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 8 · Grouped party χ² = 74.5, p &lt; 0.0001, V = 0.29</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/08_family_size_survival.png"
+              data-lightbox-alt="Two-panel bar chart of survival by exact family size (1 to 11) and grouped party size: Solo (1) 30.4%, Small (2–4) 57.9%, Large (5+) 16.1%."
+              data-lightbox-title="Family Size and Travelling Alone"
+              data-lightbox-caption="Figure 8 · Grouped party χ² = 74.5, p &lt; 0.0001, V = 0.29"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q6 &amp; Q7 · Travelling Party</p>
+          <h3>Family Size and Travelling Alone</h3>
+          <dl class="stat-pair">
+            <div><dt>With family vs alone</dt><dd>50.6% vs 30.4%</dd></div>
+<div><dt>Small (2–4) vs Large (5+)</dt><dd>57.9% vs 16.1%</dd></div>
+          </dl>
+          <p>Engineering total party size as sibsp + parch + 1 reveals a pronounced inverted-U pattern. Small families of 2–4 survived at 57.9% (169/292), ahead of both solo travellers (30.4%, 163/537) and large families of 5 or more (16.1%, 10/62).</p>
+<p>Comparing solo travellers directly against everyone accompanied by at least one recorded relative (Q7): 50.6% survived with family versus 30.4% alone (χ² = 36.00, p &lt; 0.0001, Cramér&#x27;s V = 0.201). Exact sizes above 6 carry very small sample counts and should not be over-interpreted.</p>
+          <p class="caveat-line">Family size only counts siblings, spouses, parents, and children on board; servants, friends, and unmarried partners are not recorded.</p>
+        </div>
+      </article>
+        
+      <article id="q8-embarkation" class="figure-plate is-reversed">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/09_embarkation_survival.png"
+            data-lightbox-alt="Bar chart showing survival rates by embarkation port: Cherbourg 55.4%, Queenstown 39.0%, Southampton 33.7%."
+            data-lightbox-title="Survival Rate by Embarkation Port"
+            data-lightbox-caption="Figure 9 · Known ports χ² = 26.5, p &lt; 0.0001, V = 0.17"
+            aria-label="Enlarge figure: Survival Rate by Embarkation Port"
+          >
+            <img src="assets/images/figures/09_embarkation_survival.png" alt="Bar chart showing survival rates by embarkation port: Cherbourg 55.4%, Queenstown 39.0%, Southampton 33.7%." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 9 · Known ports χ² = 26.5, p &lt; 0.0001, V = 0.17</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/09_embarkation_survival.png"
+              data-lightbox-alt="Bar chart showing survival rates by embarkation port: Cherbourg 55.4%, Queenstown 39.0%, Southampton 33.7%."
+              data-lightbox-title="Survival Rate by Embarkation Port"
+              data-lightbox-caption="Figure 9 · Known ports χ² = 26.5, p &lt; 0.0001, V = 0.17"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q8 · Departure Port</p>
+          <h3>Survival Rate by Embarkation Port</h3>
+          <dl class="stat-pair">
+            <div><dt>Cherbourg (C)</dt><dd>93/168 (55.4%)</dd></div>
+<div><dt>Southampton (S)</dt><dd>217/644 (33.7%)</dd></div>
+          </dl>
+          <p>Raw survival rates differ noticeably across embarkation ports: Cherbourg at 55.4% (93/168), Queenstown at 39.0% (30/77), and Southampton at 33.7% (217/644). Excluding the 2 missing-port records (both survived, 1st class), chi-square yields p &lt; 0.0001 (V = 0.173).</p>
+<p>This gap is a textbook confounding example: 50.6% of Cherbourg passengers held 1st-class tickets, compared with 19.7% at Southampton and 2.6% at Queenstown. Boarding port reflects passenger composition, not an intrinsic survival effect of the dock.</p>
+          <p class="caveat-line">See the port-by-class composition table directly below for the underlying socioeconomic mix.</p>
+        </div>
+      </article>
+
+        <div class="table-wrap" style="margin-top:1.25rem;">
+          <table class="data-table">
+            <caption>Table 5 · Passenger-class composition by embarkation port (n = 889 with known port)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Embarkation port</th>
+                <th scope="col" class="num">Total</th>
+                <th scope="col" class="num">1st Class</th>
+                <th scope="col" class="num">2nd Class</th>
+                <th scope="col" class="num">3rd Class</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+          <th scope="row">Cherbourg (C)</th>
+          <td class="num">168</td>
+          <td class="num">85 (50.6%)</td>
+          <td class="num">17 (10.1%)</td>
+          <td class="num">66 (39.3%)</td>
+        </tr>
+<tr>
+          <th scope="row">Queenstown (Q)</th>
+          <td class="num">77</td>
+          <td class="num">2 (2.6%)</td>
+          <td class="num">3 (3.9%)</td>
+          <td class="num">72 (93.5%)</td>
+        </tr>
+<tr>
+          <th scope="row">Southampton (S)</th>
+          <td class="num">644</td>
+          <td class="num">127 (19.7%)</td>
+          <td class="num">164 (25.5%)</td>
+          <td class="num">353 (54.8%)</td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactions" class="band band-alt" aria-labelledby="interactions-title">
+      <div class="container">
+        <p class="section-id">06 · Interactions &amp; Correlations</p>
+        <h2 id="interactions-title" class="section-title">Joint Age–Sex Patterns and Variable Structure</h2>
+        <p class="section-lead">
+          Pairwise correlations are computed only after removing exact duplicate and linearly redundant
+          columns so relationships are not double-counted.
+        </p>
+        
+      <article id="q9-interaction" class="figure-plate">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/10_age_sex_interaction.png"
+            data-lightbox-alt="Heatmap matrix of survival rates cross-tabulated by life-stage age group and sex, showing higher survival for females across all adult bands and elevated survival for male children."
+            data-lightbox-title="Age Group and Sex Interaction"
+            data-lightbox-caption="Figure 10 · Cell counts report exact survived / total; * marks n &lt; 15"
+            aria-label="Enlarge figure: Age Group and Sex Interaction"
+          >
+            <img src="assets/images/figures/10_age_sex_interaction.png" alt="Heatmap matrix of survival rates cross-tabulated by life-stage age group and sex, showing higher survival for females across all adult bands and elevated survival for male children." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 10 · Cell counts report exact survived / total; * marks n &lt; 15</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/10_age_sex_interaction.png"
+              data-lightbox-alt="Heatmap matrix of survival rates cross-tabulated by life-stage age group and sex, showing higher survival for females across all adult bands and elevated survival for male children."
+              data-lightbox-title="Age Group and Sex Interaction"
+              data-lightbox-caption="Figure 10 · Cell counts report exact survived / total; * marks n &lt; 15"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q9 · Joint Pattern</p>
+          <h3>Age Group and Sex Interaction</h3>
+          <dl class="stat-pair">
+            <div><dt>Male Child (0–12)</dt><dd>21/37 (56.8%)</dd></div>
+<div><dt>Male Young Adult</dt><dd>44/251 (17.5%)</dd></div>
+          </dl>
+          <p>Cross-tabulating age group and sex clarifies why age alone looked muted in overall medians. Among males, boys aged 0–12 survived at 56.8% (21/37), more than three times the rate of young adult men aged 18–35 (17.5%, 44/251).</p>
+<p>Among females, survival exceeded 70% in young adulthood (76.7%, 102/133) and stayed substantially higher than males in every adult group. Notably, girls aged 0–12 survived at 59.4% (19/32), slightly below adult women, reflecting the higher share of young girls travelling in 3rd-class family parties.</p>
+          <p class="caveat-line">Sparse cells (asterisked, n &lt; 15) should be interpreted cautiously due to wide binomial intervals.</p>
+        </div>
+      </article>
+        
+      <article id="q10-correlation" class="figure-plate is-reversed">
+        <figure class="figure-media">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="assets/images/figures/11_correlation_heatmap.png"
+            data-lightbox-alt="Lower-triangle Spearman correlation heatmap across seven non-redundant variables: survived, pclass, female, age, sibsp, parch, and fare."
+            data-lightbox-title="Spearman Correlation Matrix (Non-Redundant Features)"
+            data-lightbox-caption="Figure 11 · Spearman ρ; pairwise complete n (age n = 714, others n = 891)"
+            aria-label="Enlarge figure: Spearman Correlation Matrix (Non-Redundant Features)"
+          >
+            <img src="assets/images/figures/11_correlation_heatmap.png" alt="Lower-triangle Spearman correlation heatmap across seven non-redundant variables: survived, pclass, female, age, sibsp, parch, and fare." loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span>Figure 11 · Spearman ρ; pairwise complete n (age n = 714, others n = 891)</span>
+            <button
+              type="button"
+              class="zoom-hint"
+              data-lightbox-src="assets/images/figures/11_correlation_heatmap.png"
+              data-lightbox-alt="Lower-triangle Spearman correlation heatmap across seven non-redundant variables: survived, pclass, female, age, sibsp, parch, and fare."
+              data-lightbox-title="Spearman Correlation Matrix (Non-Redundant Features)"
+              data-lightbox-caption="Figure 11 · Spearman ρ; pairwise complete n (age n = 714, others n = 891)"
+            >Inspect full size</button>
+          </figcaption>
+        </figure>
+        <div class="figure-copy">
+          <p class="figure-tag">Q10 · Variable Structure</p>
+          <h3>Spearman Correlation Matrix (Non-Redundant Features)</h3>
+          <dl class="stat-pair">
+            <div><dt>Strongest vs survived</dt><dd>female (+0.54), pclass (-0.34)</dd></div>
+<div><dt>Excluded duplicates</dt><dd>6 mirrored + family_size</dd></div>
+          </dl>
+          <p>Rank correlations with survival on the seven non-redundant core variables are: female (ρ = +0.54), pclass (ρ = -0.34), fare (ρ = +0.32), parch (ρ = +0.14), age (ρ = -0.05), sibsp (ρ = +0.09). Spearman&#x27;s ρ is preferred over Pearson&#x27;s r here because pclass is ordinal and fare, sibsp, and parch are heavily skewed.</p>
+<p>To avoid inflating collinearity or visual clutter, mirrored and deterministically derived columns present in seaborn&#x27;s raw CSV (alive, class, embark_town, who, adult_male, alone) and the exact linear sum family_size are excluded from the matrix.</p>
+          <p class="caveat-line">Correlation captures monotonic pairwise association only. It cannot detect non-linear thresholds (such as age &lt; 12 or family size 2–4) or establish causation.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="findings" class="band" aria-labelledby="findings-title">
+      <div class="container">
+        <p class="section-id">07 · Synthesis</p>
+        <h2 id="findings-title" class="section-title">Summary of Verified Findings (Q1–Q10)</h2>
+        <p class="section-lead">
+          Every figure below traces directly to <code>data/processed/summary.json</code> and
+          <code>notebooks/01_titanic_exploratory_analysis.ipynb</code>. Associations are reported
+          descriptively without implying causal mechanisms.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 6 · Consolidated answers, supporting statistics, test results, and caveats</caption>
+            <thead>
+              <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Observed statistic</th>
+                <th scope="col">Test / Effect</th>
+                <th scope="col">Key limitation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Q1 · Overall survival</th>
+                <td>342/891 (38.4%)</td>
+                <td class="mono">95% CI 35.2%–41.6%</td>
+                <td>Subset excludes crew and unrecorded passengers.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q2 · Sex</th>
+                <td>Female 74.2% vs Male 18.9%</td>
+                <td class="mono">p < 0.0001, V = 0.54</td>
+                <td>Confounded with ticket class and age mix.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q3 · Class</th>
+                <td>1st 63.0%, 2nd 47.3%, 3rd 24.2%</td>
+                <td class="mono">p < 0.0001, V = 0.34</td>
+                <td>Class bundles fare, deck proximity, and demographics.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q4 · Age</th>
+                <td>Med 28.0 vs 28.0 yrs; Child 58.0%</td>
+                <td class="mono">MW p 0.160; grp p 0.013</td>
+                <td>177 missing ages (19.9%) with lower survival.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q5 · Fare</th>
+                <td>Med £26.00 vs £10.50</td>
+                <td class="mono">MW p < 0.0001, r = +0.38</td>
+                <td>Shared ticket prices and 15 zero-fare rows.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q6 · Family size</th>
+                <td>Small (2–4) 57.9% vs Large (5+) 16.1%</td>
+                <td class="mono">p < 0.0001, V = 0.29</td>
+                <td>Sizes above 6 have small n; omits non-family companions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q7 · Travelling alone</th>
+                <td>With family 50.6% vs Alone 30.4%</td>
+                <td class="mono">p < 0.0001, V = 0.20</td>
+                <td>Overlaps heavily with single male 3rd-class travellers.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q8 · Embarkation port</th>
+                <td>C 55.4%, Q 39.0%, S 33.7%</td>
+                <td class="mono">p < 0.0001, V = 0.17</td>
+                <td>Strong confounding: 50.6% of C was 1st class.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q9 · Age × Sex</th>
+                <td>Boys (0–12) 56.8% vs Men (18–35) 17.5%</td>
+                <td class="mono">Cross-tab (see Fig. 10)</td>
+                <td>Several cells have n &lt; 15; wide binomial CIs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Q10 · Data quality</th>
+                <td>77.2% deck, 19.9% age, 107 dups</td>
+                <td class="mono">Deck miss p < 0.0001</td>
+                <td>Missing identifiers prevent exact deduplication.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology" class="band band-alt" aria-labelledby="methodology-title">
+      <div class="container">
+        <p class="section-id">08 · Methods, Limits &amp; Attribution</p>
+        <h2 id="methodology-title" class="section-title">How This Study Was Built — and What It Cannot Claim</h2>
+
+        <div class="split-grid">
+          <div>
+            <h3>Methodology</h3>
+            <ul class="method-list">
+              <li>
+                <strong>Acquisition and immutability</strong>
+                <p>
+                  Raw records are stored unmodified in <code>data/raw/titanic.csv</code> and verified
+                  against SHA-256 checksum <code>81787d320d7f7b03…</code> on every pipeline run.
+                </p>
+              </li>
+              <li>
+                <strong>Missing-value policy</strong>
+                <p>
+                  No ages, decks, or ports are imputed. Missing categories are retained explicitly so
+                  readers can see how missingness differs by survival status.
+                </p>
+              </li>
+              <li>
+                <strong>Feature engineering without leakage</strong>
+                <p>
+                  Derived fields (<code>family_size</code>, <code>family_group</code>, <code>is_alone</code>,
+                  <code>age_group</code>, <code>fare_band</code>) depend only on passenger attributes and
+                  never inspect <code>survived</code>.
+                </p>
+              </li>
+              <li>
+                <strong>Statistical inference &amp; plots</strong>
+                <p>
+                  Group proportions carry 95% Wilson score intervals. Categorical associations use
+                  Pearson chi-square with Cramér's V (plus Fisher's exact test for 2×2 tables); skewed
+                  numeric variables use two-sided Mann-Whitney U tests with rank-biserial correlation.
+                  Exploratory analysis is kept distinct from predictive modelling.
+                </p>
+              </li>
+              <li>
+                <strong>Reproducible reporting</strong>
+                <p>
+                  Running <code>python -m src.pipeline</code> regenerates the enriched CSV, all 11
+                  charts, <code>data/processed/summary.json</code>, and this HTML document directly from
+                  computed results.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Limitations</h3>
+            <ul class="method-list">
+              <li>
+                <strong>Observational historical data</strong>
+                <p>
+                  No randomization occurred during the disaster. All statistics describe recorded
+                  associations and must not be cited as proof of isolated causal effects.
+                </p>
+              </li>
+              <li>
+                <strong>Incomplete passenger coverage</strong>
+                <p>
+                  This 891-row table omits crew members and the remainder of passengers aboard RMS
+                  <em>Titanic</em>. Findings generalize only to the documented extract.
+                </p>
+              </li>
+              <li>
+                <strong>Confounding across variables</strong>
+                <p>
+                  Sex, class, fare, cabin deck, family size, and embarkation port co-vary tightly.
+                  Unadjusted univariate bars should always be read alongside Tables 4 and 5.
+                </p>
+              </li>
+              <li>
+                <strong>Limits of correlation and binning</strong>
+                <p>
+                  Spearman coefficients capture monotonic association only, missing non-linear patterns.
+                  Age and fare boundaries are chosen for interpretability rather than optimization.
+                </p>
+              </li>
+            </ul>
+
+            <h3 style="margin-top:2rem;">Attribution &amp; Technical References</h3>
+            <ol class="ref-list">
+              <li>
+                Dataset: <a href="https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv" target="_blank" rel="noopener noreferrer">mwaskom/seaborn-data — titanic.csv</a> (retrieved 2026-12-31).
+              </li>
+              <li>
+                Archival photograph: <a href="https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg" target="_blank" rel="noopener noreferrer">RMS Titanic departing Southampton on April 10, 1912</a>, Francis Godolphin Osbourne Stuart (1843–1923), Public domain (PD-old-100-expired).
+              </li>
+              <li>
+                <a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener noreferrer">pandas documentation</a> ·
+                <a href="https://docs.scipy.org/doc/scipy/" target="_blank" rel="noopener noreferrer">SciPy statistical functions</a>
+              </li>
+              <li>
+                <a href="https://seaborn.pydata.org/" target="_blank" rel="noopener noreferrer">Seaborn documentation</a> ·
+                <a href="https://matplotlib.org/stable/" target="_blank" rel="noopener noreferrer">Matplotlib documentation</a>
+              </li>
+              <li>
+                <a href="https://jupyter.org/documentation" target="_blank" rel="noopener noreferrer">Jupyter documentation</a> ·
+                <a href="https://docs.pytest.org/" target="_blank" rel="noopener noreferrer">pytest documentation</a>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">The Titanic — Data Investigation / 001</p>
+        <p class="footer-meta">
+          InternCircle Data Science &amp; AI Internship · Project 01<br />
+          Built from immutable raw data (SHA-256: 81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2) via <code>python -m src.pipeline</code>.
+        </p>
+      </div>
+      <div class="footer-meta">
+        Original prose &amp; analysis scripts only; third-party dataset and public-domain archival
+        photograph retain their respective sources and attributions above.
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">Top</button>
+
+  <dialog id="chart-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title" class="lightbox-title">Chart preview</h2>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Previous chart">Prev</button>
+        <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Next chart">Next</button>
+        <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Close chart preview">Close</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
