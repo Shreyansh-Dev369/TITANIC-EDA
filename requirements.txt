@@ -17,3 +17,6 @@ nbformat>=5.10,<6.0
 # Testing and linting
 pytest>=8.0,<10.0
 ruff>=0.8,<1.0
+
+# Optional interactive web app entrypoint (Streamlit Community Cloud)
+streamlit>=1.45,<2.0

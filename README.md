@@ -195,6 +195,7 @@ The static editorial website is built into [`reports/site/`](reports/site/index.
 - **GitHub repository:** <https://github.com/Shreyansh-Dev369/TITANIC-EDA>
 - **Local preview:** `python -m http.server 8000 --directory reports/site`
 - **GitHub Pages deployment:** Configured via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** to publish `reports/site/` (expected project URL: `https://shreyansh-dev369.github.io/TITANIC-EDA/` — verify after the workflow completes).
+- **Streamlit Community Cloud:** Entrypoint [`streamlit_app.py`](streamlit_app.py) is provided for interactive deployment on `share.streamlit.io`. Set **Branch** to `main` and **Main file path** to `streamlit_app.py`. Run locally with `streamlit run streamlit_app.py`.
 
 ## Methodology
 
